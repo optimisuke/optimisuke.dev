@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ポートフォリオサイト
 
-## Getting Started
+Naosuke Ito (@Optimisuke) のエンジニア向けポートフォリオサイトです。
 
-First, run the development server:
+## 特徴
+
+- **背景アニメーション**: Processing風のflockingアルゴリズムによるインタラクティブなパーティクルアニメーション
+- **シンプルなデザイン**: ミニマルで洗練されたUI
+- **外部リンク**: SNSとポートフォリオサイトへの直接アクセス
+- **レスポンシブ対応**: 様々な画面サイズに対応
+
+## 技術スタック
+
+- **フレームワーク**: Next.js 15.5.2 (App Router)
+- **言語**: TypeScript
+- **スタイリング**: Tailwind CSS
+- **アニメーション**: p5.js
+- **バンドラー**: Turbopack
+
+## セットアップ
+
+### 依存関係のインストール
+
+```bash
+npm install
+```
+
+### 開発サーバーの起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) でサイトを確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### ビルド
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### 本番サーバーの起動
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ファイル構成
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── page.tsx          # メインページ（名前、職業、外部リンク）
+│   ├── layout.tsx        # 基本レイアウト
+│   └── globals.css       # グローバルスタイル
+└── components/
+    └── FlockingSketch.tsx # p5.jsによるflockingアニメーション
+```
 
-## Deploy on Vercel
+## カスタマイズ
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### アニメーションの調整
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/components/FlockingSketch.tsx` でパラメータを変更できます：
+- `boid数`: 初期値150個
+- `maxSpeed`: 最大速度（デフォルト: 2）
+- `maxForce`: 最大操舵力（デフォルト: 0.03）
+- `desiredSeparation`: 分離距離（デフォルト: 25）
+- `neighborDist`: 近隣距離（デフォルト: 50）
+
+### 外部リンクの変更
+
+`src/app/page.tsx` のリンクセクションを編集してください。
+
+## デプロイ
+
+### Vercel
+
+```bash
+npm run build
+```
+
+Vercelにプッシュするだけで自動デプロイされます。
+
+### その他のプラットフォーム
+
+静的サイトとしてビルドされるため、Netlify、GitHub Pages等でもホスト可能です。
+
+## ライセンス
+
+MIT License
